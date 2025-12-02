@@ -1,0 +1,31 @@
+# docker-compose.yml
+version: "3.8"
+
+services:
+  listing-db:
+    image: postgres:16
+    container_name: listing-db
+    environment:
+      POSTGRES_DB: listing_db
+      POSTGRES_USER: listing_user
+      POSTGRES_PASSWORD: listing_pass
+    ports:
+      - "5433:5432"
+    volumes:
+      - listing_pgdata:/var/lib/postgresql/data
+
+  user-db:
+    image: postgres:16
+    container_name: user-db
+    environment:
+      POSTGRES_DB: user_db
+      POSTGRES_USER: user_user
+      POSTGRES_PASSWORD: user_pass
+    ports:
+      - "5434:5432"
+    volumes:
+      - user_pgdata:/var/lib/postgresql/data
+
+volumes:
+  listing_pgdata:
+  user_pgdata:
